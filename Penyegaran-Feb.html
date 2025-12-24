@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Countdown 8px</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html{font-size:18px}*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:transparent;color:#fff;min-height:100vh;display:flex;align-items:start;justify-content:center;padding:0px}
+.box{width:100%;max-width:100%;background:#030000;border-radius:0px;padding:0px 0px}
+.row{font-size:11px;line-height:1.2;text-align:center;white-space:nowrap}
+.row1{font-size:8px;line-height:1.2;text-align:center;white-space:nowrap}
+.countdown{margin-top:4px;font-weight:700;color:#00e5ff;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="row"><strong>MAKSIMAL DAFTAR PJJ (5 HARI SEBELUM PLT)</strong></div>
+  <div class="row1">bila kuota masih ada, ditutup tanpa pemberitahuan</div>
+  <div class="row countdown"><span id="d">00</span>:<span id="h">00</span>:<span id="m">00</span>:<span id="s">00</span></div>
+</div>
+<script>
+!function(){
+const t=new Date("2026-01-07T00:00:00").getTime(),
+$=id=>document.getElementById(id),d=$('d'),h=$('h'),m=$('m'),s=$('s'),
+pad=n=>('0'+n).slice(-2),
+tick=()=>{
+  const r=t-Date.now();
+  if(r<=0){clearInterval(i);d.textContent=h.textContent=m.textContent=s.textContent='00';return}
+  d.textContent=pad(Math.floor(r/864e5));
+  h.textContent=pad(Math.floor(r%864e5/36e5));
+  m.textContent=pad(Math.floor(r%36e5/6e4));
+  s.textContent=pad(Math.floor(r%6e4/1e3));
+};
+tick();const i=setInterval(tick,1e3);
+}();
+</script>
+</body>
+</html>
